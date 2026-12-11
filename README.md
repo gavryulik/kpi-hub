@@ -1,11 +1,19 @@
-# КПІ Хаб
+<p align="center">
+  <img src="src-tauri/icons/128x128@2x.png" width="112" alt="КПІ Хаб">
+</p>
+
+<h1 align="center">КПІ Хаб</h1>
 
 Розклад, сесія, дедлайни, бали й матеріали студента КПІ в одному застосунку на комп'ютері.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
-<!-- logo -->
 <!-- screenshot -->
+
+
+https://github.com/user-attachments/assets/778af0d8-adbe-48b4-8816-0b87be3aa347
+
+
 
 ## Що це і для кого
 
