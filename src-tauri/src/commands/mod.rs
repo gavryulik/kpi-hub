@@ -1,0 +1,12 @@
+pub mod about;
+pub mod assignments;
+pub mod backup;
+pub mod deadlines;
+pub mod grading;
+pub mod materials;
+pub mod schedule;
+pub mod search;
+pub mod settings;
+pub mod share;
+pub mod subjects;
+pub mod terms;

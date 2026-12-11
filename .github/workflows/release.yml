@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to create the draft release and upload the installers
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # one job at a time, so both attach to the same draft release
+      matrix:
+        include:
+          - platform: macos-latest # Apple Silicon only
+            target: aarch64-apple-darwin
+            args: --target aarch64-apple-darwin --bundles dmg
+          - platform: windows-latest # x64
+            target: x86_64-pc-windows-msvc
+            args: "" # bundle.targets: nsis (.exe) and msi
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26 # matches @types/node in package.json
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - run: npm ci
+
+      # Ad-hoc signature, no certificate and no secrets: without it a downloaded app on Apple Silicon
+      # is reported as damaged.
+      - if: runner.os == 'macOS'
+        run: echo "APPLE_SIGNING_IDENTITY=-" >> "$GITHUB_ENV"
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # a manual run from a branch uses the version from tauri.conf.json
+          tagName: ${{ github.ref_type == 'tag' && github.ref_name || 'v__VERSION__' }}
+          releaseName: KPI Hub ${{ github.ref_type == 'tag' && github.ref_name || 'v__VERSION__' }}
+          releaseDraft: true
+          prerelease: false
+          uploadUpdaterJson: false
+          args: ${{ matrix.args }}

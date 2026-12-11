@@ -1,0 +1,37 @@
+# Node
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Local data, secrets
+*.db
+*.db-journal
+*.sqlite
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Personal data, copies of the data folder, builds, local tool files
+samples/
+*.backup*/
+*.zip
+*.dmg
+*.msi
+*.exe
+*.pdf
+*.local.*
+.claude/
+.superpowers/
+coverage/
